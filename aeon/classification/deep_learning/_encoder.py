@@ -287,7 +287,7 @@ class EncoderClassifier(BaseDeepClassifier):
             callbacks=self.callbacks_,
         )
 
-        model_path = self.file_path + self.file_name_ + ".keras"
+        model_path = os.path.join(self.file_path, self.file_name_ + ".keras")
         if os.path.exists(model_path):
             self.model_ = tf.keras.models.load_model(
                 model_path,
